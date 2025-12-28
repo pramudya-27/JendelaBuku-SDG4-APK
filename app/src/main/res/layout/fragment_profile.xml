@@ -23,10 +23,10 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Profil Saya"
+                android:text="Profil"
                 android:textSize="24sp"
-                android:textStyle="bold"
-                android:textColor="@color/black"/>
+                android:textColor="@color/primary_variant"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/btnCancelEdit"

@@ -24,20 +24,12 @@ class MainActivity : AppCompatActivity() {
         // [LOGIKA BARU - CEK TUTORIAL DI AWAL]
         val session = SessionManager(this)
 
-        // Hanya munculkan tutorial jika user BARU SAJA REGISTER
         if (session.isJustRegistered()) {
-
-            // 1. Matikan penanda agar saat login berikutnya tidak muncul lagi
             session.setJustRegistered(false)
-
-            // 2. Tandai tutorial selesai secara sistem
             session.setTutorialFinished(true)
-
-            // 3. Buka Tutorial Activity
-            val intent = Intent(this, TutorialActivity::class.java)
-            startActivity(intent)
-            finish() // Tutup MainActivity agar tidak numpuk
-            return // Stop eksekusi kode di bawah
+            startActivity(Intent(this, TutorialActivity::class.java))
+            finish()
+            return
         }
 
         // --- Inisialisasi View & Navigasi ---
@@ -45,9 +37,12 @@ class MainActivity : AppCompatActivity() {
         val fabAdd = findViewById<FloatingActionButton>(R.id.fabAddSummary)
         val fabAi = findViewById<FloatingActionButton>(R.id.fabAiChat)
 
-
-        // Default Load
+        // 1. DEFAULT LOAD (Fragment Pertama)
         loadFragment(ReadingFragment())
+
+        // [PERBAIKAN] Atur visibilitas awal tombol SAAT APLIKASI BARU DIBUKA
+        fabAdd.visibility = View.GONE   // Sembunyikan tombol Add di awal
+        fabAi.visibility = View.VISIBLE // Tampilkan tombol AI di awal
 
         // Logic FAB Klik
         fabAdd.setOnClickListener {
@@ -60,33 +55,34 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, AiChatActivity::class.java))
         }
 
+        // 2. LOGIKA SAAT MENU DIKLIK (Pindah-pindah tab)
         bottomNav.setOnItemSelectedListener { item ->
             var selectedFragment: Fragment? = null
 
             when (item.itemId) {
                 R.id.navigation_reading -> {
                     selectedFragment = ReadingFragment()
-                    fabAdd.visibility = View.GONE
+                    fabAdd.visibility = View.GONE    // Hilang di Reading
                     fabAi.visibility = View.VISIBLE
                 }
                 R.id.navigation_online -> {
                     selectedFragment = OnlineLibraryFragment()
-                    fabAdd.visibility = View.GONE
+                    fabAdd.visibility = View.GONE    // Hilang di Online
                     fabAi.visibility = View.VISIBLE
                 }
                 R.id.navigation_summary -> {
                     selectedFragment = SummaryFragment()
-                    fabAdd.visibility = View.VISIBLE
+                    fabAdd.visibility = View.VISIBLE // MUNCUL HANYA DI SINI
                     fabAi.visibility = View.VISIBLE
                 }
                 R.id.navigation_history -> {
                     selectedFragment = HistoryFragment()
-                    fabAdd.visibility = View.GONE
+                    fabAdd.visibility = View.GONE    // Hilang di History
                     fabAi.visibility = View.VISIBLE
                 }
                 R.id.navigation_profile -> {
                     selectedFragment = ProfileFragment()
-                    fabAdd.visibility = View.GONE
+                    fabAdd.visibility = View.GONE    // Hilang di Profile
                     fabAi.visibility = View.VISIBLE
                 }
             }

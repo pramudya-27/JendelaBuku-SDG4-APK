@@ -36,7 +36,7 @@ import java.io.InputStreamReader
 class AiChatActivity : AppCompatActivity() {
 
     // --- CONFIG ---
-    private val apiKey = "AIzaSyBfHe7C2UTZMFRpS8n2HciHU0oh3OAH5VA"
+    private val apiKey = "AIzaSyD__3m8Y0yXVJlCPoU30SANQzTaeidExLk"
     private val generativeModel = GenerativeModel(
         modelName = "gemini-2.5-flash",
         apiKey = apiKey
@@ -435,7 +435,7 @@ class AiChatActivity : AppCompatActivity() {
                 holder.container.setBackgroundColor(android.graphics.Color.parseColor("#E3F2FD"))
                 (holder.itemView as LinearLayout).gravity = android.view.Gravity.END
             } else {
-                holder.tvSender.text = "Gemini AI"
+                holder.tvSender.text = "Librarian AI"
                 holder.container.setBackgroundColor(android.graphics.Color.WHITE)
                 (holder.itemView as LinearLayout).gravity = android.view.Gravity.START
             }

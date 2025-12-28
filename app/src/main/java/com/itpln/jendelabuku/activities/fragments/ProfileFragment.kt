@@ -186,7 +186,7 @@ class ProfileFragment : Fragment() {
                 starCount = 4
             }
             else -> {
-                rankName = "Sastrawan Legendaris"
+                rankName = "Philosopher"
                 rankColor = Color.parseColor("#00E5FF") // Biru Berlian
                 borderColor = Color.parseColor("#00E5FF")
                 starCount = 5

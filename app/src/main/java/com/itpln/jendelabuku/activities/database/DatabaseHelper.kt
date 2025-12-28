@@ -11,7 +11,7 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
 
     companion object {
         private const val DATABASE_NAME = "JendelaBuku.db"
-        private const val DATABASE_VERSION = 8 // [NAIK VERSI] Tambah user_id
+        private const val DATABASE_VERSION = 10 // [NAIK VERSI] Tambah user_id
 
         // Table User
         private const val TABLE_USER = "users"
@@ -74,12 +74,14 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
 
         db?.execSQL(createSession)
         db?.execSQL(createMsg)
+
         // Buat Tabel User
+        // [PERBAIKAN] Saya tambahkan koma (,) sebelum COL_AI_USAGE
         val createUserTable = ("CREATE TABLE $TABLE_USER (" +
                 "$COL_USER_ID INTEGER PRIMARY KEY AUTOINCREMENT," +
                 "$COL_USERNAME TEXT," +
                 "$COL_EMAIL TEXT," +
-                "$COL_PASSWORD TEXT)" +
+                "$COL_PASSWORD TEXT," + // <--- PENAMBAHAN KOMA DISINI PENTING
                 "$COL_AI_USAGE INTEGER DEFAULT 0)")
 
         // [UPDATE] Tambah kolom user_id
@@ -101,15 +103,23 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
     }
 
     override fun onUpgrade(db: SQLiteDatabase?, oldVersion: Int, newVersion: Int) {
-        // Jika user update dari versi lama, tambahkan kolom AI tanpa hapus data
-        if (oldVersion < 8) {
+        // [PERBAIKAN] Ubah logika upgrade agar mengecek versi di bawah 10
+        if (oldVersion < 10) {
             try {
-                // Tambah tabel baru jika update dari versi lama
+                // 1. Tambah kolom ai_usage ke tabel users jika belum ada
+                db?.execSQL("ALTER TABLE $TABLE_USER ADD COLUMN $COL_AI_USAGE INTEGER DEFAULT 0")
+            } catch (e: Exception) {
+                // Abaikan jika kolom sudah ada
+            }
+
+            try {
+                // 2. Tambah tabel baru chat jika belum ada
                 db?.execSQL("CREATE TABLE IF NOT EXISTS $TABLE_SESSIONS ($COL_SESSION_ID INTEGER PRIMARY KEY AUTOINCREMENT, $COL_USER_ID INTEGER, $COL_SESSION_TITLE TEXT, $COL_SESSION_TIME LONG)")
                 db?.execSQL("CREATE TABLE IF NOT EXISTS $TABLE_MESSAGES ($COL_MSG_ID INTEGER PRIMARY KEY AUTOINCREMENT, $COL_MSG_SESSION_ID INTEGER, $COL_MSG_SENDER TEXT, $COL_MSG_TEXT TEXT, $COL_MSG_IMAGE TEXT)")
             } catch (e: Exception) { }
         }
     }
+
     //Chat session
     fun createChatSession(userId: Int, firstPrompt: String): Int {
         val db = this.writableDatabase
@@ -183,11 +193,16 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
     fun getAiUsage(userId: Int): Int {
         val db = this.readableDatabase
         var count = 0
-        val cursor = db.rawQuery("SELECT $COL_AI_USAGE FROM $TABLE_USER WHERE $COL_USER_ID = ?", arrayOf(userId.toString()))
-        if (cursor.moveToFirst()) {
-            count = cursor.getInt(0)
+        try {
+            val cursor = db.rawQuery("SELECT $COL_AI_USAGE FROM $TABLE_USER WHERE $COL_USER_ID = ?", arrayOf(userId.toString()))
+            if (cursor.moveToFirst()) {
+                count = cursor.getInt(0)
+            }
+            cursor.close()
+        } catch (e: Exception) {
+            // Jika kolom belum ada (kasus langka), return 0
+            count = 0
         }
-        cursor.close()
         return count
     }
 

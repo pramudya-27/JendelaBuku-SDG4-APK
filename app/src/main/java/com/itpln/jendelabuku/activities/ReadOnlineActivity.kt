@@ -128,7 +128,7 @@ class ReadOnlineActivity : AppCompatActivity() {
                 btnFinishRead.visibility = View.VISIBLE
                 Toast.makeText(this, "Waktu tercapai! Klik tombol untuk selesaikan misi baca.", Toast.LENGTH_LONG).show()
             }
-        }, 60000) // 1 Menit
+        }, 15000) // 1 Menit
     }
 
     private fun finishMission() {
