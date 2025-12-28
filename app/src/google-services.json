@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "310904378908",
+    "project_id": "jendelabuku-b25c7",
+    "storage_bucket": "jendelabuku-b25c7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:310904378908:android:9ea75ed4a56cc4c130b1d9",
+        "android_client_info": {
+          "package_name": "com.itpln.jendelabuku"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDJ2Xv1CRX9POMNHQrzZIMQWeRAvZMwOxA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

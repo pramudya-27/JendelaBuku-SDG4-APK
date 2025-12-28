@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">JendelaBuku</string>
+    <string name="welcome_text">Selamat Datang,\nPembelajar!</string>
+    <string name="hint_username">Username</string>
+    <string name="hint_password">Password</string>
+    <string name="action_login">Masuk</string>
+    <string name="action_register">Daftar</string>
+    <string name="no_account">Belum punya akun? Daftar</string>
+    <string name="have_account">Sudah punya akun? Masuk</string>
+    <string name="menu_reading">Bacaan</string>
+    <string name="menu_history">Riwayat</string>
+    <string name="menu_profile">Profil</string>
+    <string name="riwayat_bacaan">Riwayat Bacaan</string>
+    <string name="cari_info">Cari Info</string>
+    <string name="form_data">Form Data</string>
+    <string name="isi_ringkasan_catatan">Isi Ringkasan / Catatan:</string>
+    <string name="simpan_data">SIMPAN DATA</string>
+    <string name="penulis">Penulis</string>
+    <string name="tulis_ringkasan_bukumu_di_sini">Tulis ringkasan bukumu di sini...</string>
+    <string name="judul_buku_ringkasan">Judul Buku / Ringkasan</string>
+    <string name="halo">Halo!</string>
+    <string name="cari">Cari</string>
+    <string name="cari_buku_contoh_sherlock">Cari buku (contoh: Sherlock)</string>
+</resources>
